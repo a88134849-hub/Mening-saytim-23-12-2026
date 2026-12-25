@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import Rating from "@mui/material/Rating";
 import ShoppingCartCheckoutIcon from "@mui/icons-material/ShoppingCartCheckout";
+import axios from "axios";
 
 export default function Products() {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
-      .then((res) => res.json())
-      .then((data) => {
-        setData(data.products);
-      });
+    axios
+      .get("https://dummyjson.com/products")
+      .then((res) => setData(res.data));
   }, []);
 
   return (
@@ -18,7 +17,7 @@ export default function Products() {
       <h1 className="sarlavha">Mahsulotlar</h1>
 
       <div className="mahsulotlar">
-        {data.map((item) => (
+        {data.products.map((item) => (
           <div className="karta" key={item.id}>
             <img className="img" src={item.images[0]} alt={item.title} />
             <span className="category">{item.category}</span>
