@@ -9,7 +9,7 @@ export default function Products() {
   useEffect(() => {
     axios
       .get("https://dummyjson.com/products")
-      .then((res) => setData(res.data));
+      .then((res) => setData(res.data.products));
   }, []);
 
   return (
@@ -17,7 +17,7 @@ export default function Products() {
       <h1 className="sarlavha">Mahsulotlar</h1>
 
       <div className="mahsulotlar">
-        {data.products.map((item) => (
+        {data.map((item) => (
           <div className="karta" key={item.id}>
             <img className="img" src={item.images[0]} alt={item.title} />
             <span className="category">{item.category}</span>
